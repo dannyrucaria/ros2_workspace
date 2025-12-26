@@ -1,0 +1,154 @@
+<?xml version="1.0"?>
+<robot name="upper_body_arm">
+
+
+    <link name="neck_link">
+        <visual>
+            <geometry>
+                <cylinder radius="0.05" length="0.1"/> 
+            </geometry>
+            <origin xyz="0 0 0"/>
+        </visual>
+    </link>
+
+    <link name="left_shoulder">
+        <visual>
+            <geometry>
+                <cylinder radius="0.06" length="0.33"/>
+            </geometry>
+            <origin xyz="0 0 -0.165"/>
+        </visual>
+    </link>
+
+    <joint name="neck_to_left_shoulder" type="revolute">
+        <axis xyz="0 1 0"/>
+        <limit effort="1000.0" lower="-0.872" upper="2.578" velocity="0.5"/>
+        <parent link="neck_link"/>
+        <child link="left_shoulder"/>
+        <origin xyz="0 0.23 0.01"/>
+    </joint>
+
+
+    <link name="right_shoulder">
+        <visual>
+            <geometry>
+                <cylinder radius="0.06" length="0.33"/>
+            </geometry>
+            <origin xyz="0 0 -0.165"/>
+        </visual>
+    </link>
+
+    <joint name="neck_to_right_shoulder" type="revolute">
+        <axis xyz="0 1 0"/>
+        <limit effort="1000.0" lower="-0.872" upper="2.578" velocity="0.5"/>
+        <parent link="neck_link"/>
+        <child link="right_shoulder"/>
+        <origin xyz="0 -0.23 0.01"/>
+    </joint>
+
+
+    <link name="left_elbow">
+        <visual>
+            <geometry>
+                <cylinder radius="0.055" length="0.31"/>
+            </geometry>
+            <origin xyz="0 0 -0.155"/>
+        </visual>
+    </link>
+
+    <joint name="left_shoulder_to_left_elbow" type="revolute">
+        <axis xyz="0 1 0"/>
+        <limit effort="1000.0" lower="0.0" upper="2.11" velocity="0.5"/> 
+        <parent link="left_shoulder"/>
+        <child link="left_elbow"/>
+        <origin xyz="0 0 -0.33"/>
+    </joint>
+
+
+    <link name="right_elbow">
+        <visual>
+            <geometry>
+                <cylinder radius="0.055" length="0.31"/>
+            </geometry>
+            <origin xyz="0 0 -0.155"/>
+        </visual>
+    </link>
+
+    <joint name="right_shoulder_to_right_elbow" type="revolute">
+        <axis xyz="0 1 0"/>
+        <limit effort="1000.0" lower="0.0" upper="2.11" velocity="0.5"/> 
+        <parent link="right_shoulder"/>
+        <child link="right_elbow"/>
+        <origin xyz="0 0 -0.33"/>
+    </joint>
+
+
+    <link name="left_hand">
+        <visual>
+            <geometry>
+                <sphere radius="0.045"/>
+            </geometry>
+            <origin xyz="0 0 0"/>
+        </visual>
+    </link>
+
+    <joint name="left_elbow_to_left_hand" type="revolute">
+        <axis xyz="0 1 0"/>
+        <limit effort="1000.0" lower="-0.78" upper="0.78" velocity="0.5"/> 
+        <parent link="left_elbow"/>
+        <child link="left_hand"/>
+        <origin xyz="0 0 -0.355"/>
+    </joint>
+
+
+    <link name="right_hand">
+        <visual>
+            <geometry>
+                <sphere radius="0.045"/>
+            </geometry>
+            <origin xyz="0 0 0"/>
+        </visual>
+    </link>
+
+    <joint name="right_elbow_to_right_hand" type="revolute">
+        <axis xyz="0 1 0"/>
+        <limit effort="1000.0" lower="-0.78" upper="0.78" velocity="0.5"/> 
+        <parent link="right_elbow"/>
+        <child link="right_hand"/>
+        <origin xyz="0 0 -0.355"/>
+    </joint>
+
+
+    <link name="left_finger">
+        <visual>
+            <geometry>
+                <box size="0.02 0.02 0.09"/>
+            </geometry>
+            <origin xyz="0 0 0"/>
+        </visual>
+    </link>
+
+    <joint name="left_hand_to_left_finger" type="fixed">
+        <parent link="left_hand"/>
+        <child link="left_finger"/>
+        <origin xyz="0 0 -0.045"/>
+    </joint>
+
+
+    <link name="right_finger">
+        <visual>
+            <geometry>
+                <box size="0.02 0.02 0.09"/>
+            </geometry>
+            <origin xyz="0 0 0"/>
+        </visual>
+    </link>
+
+    <joint name="right_hand_to_right_finger" type="fixed">
+        <parent link="right_hand"/>
+        <child link="right_finger"/>
+        <origin xyz="0 0 -0.045"/>
+    </joint>
+
+
+</robot>

@@ -1,0 +1,5 @@
+moto_control_node:
+  ros__parameters:
+    speed_kmh: 20.0
+    brake_pressure: 0.0
+    lean_angle: 0.0

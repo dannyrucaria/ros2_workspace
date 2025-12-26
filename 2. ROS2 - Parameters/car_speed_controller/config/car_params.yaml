@@ -1,0 +1,6 @@
+car_speed_controller:
+  ros__parameters:
+    acceleration: 0.0
+    brake_force: 0.0
+    max_speed: 20.0
+

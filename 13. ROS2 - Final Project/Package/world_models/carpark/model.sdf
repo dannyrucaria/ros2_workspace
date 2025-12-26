@@ -1,0 +1,31 @@
+<?xml version="1.0" ?>
+<sdf version="1.7">
+  <model name="carpark">
+    <static>true</static>
+
+    <link name="carpark_link">
+      
+      <!-- Visual: shows the road -->
+      <visual name="carpark_visual">
+        <geometry>
+          <mesh>
+            <uri>model://carpark/meshes/carpark5.dae</uri>
+            <scale>1 1 1</scale>
+          </mesh>
+        </geometry>
+      </visual>
+
+      <!-- Collision: makes the car NOT fall through -->
+      <collision name="carpark_collision">
+        <geometry>
+          <mesh>
+            <uri>model://carpark/meshes/carpark5.dae</uri>
+            <scale>1 1 1</scale>
+          </mesh>
+        </geometry>
+      </collision>
+
+    </link>
+  </model>
+</sdf>
+

@@ -1,0 +1,5 @@
+rpg_battle_node:
+  ros__parameters:
+    player_plugin: "Mage"
+    boss_plugin: "Ragnarok_Boss"
+

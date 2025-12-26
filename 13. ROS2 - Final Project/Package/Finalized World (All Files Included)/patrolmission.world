@@ -1,0 +1,2574 @@
+<sdf version='1.7'>
+  <world name='default'>
+    <light name='sun' type='directional'>
+      <cast_shadows>1</cast_shadows>
+      <pose>0 0 10 0 -0 0</pose>
+      <diffuse>1 1 1 1</diffuse>
+      <specular>0.2 0.2 0.2 1</specular>
+      <attenuation>
+        <range>1000</range>
+        <constant>0.9</constant>
+        <linear>0.01</linear>
+        <quadratic>0.001</quadratic>
+      </attenuation>
+      <direction>-0.5 0.1 -0.9</direction>
+      <spot>
+        <inner_angle>0</inner_angle>
+        <outer_angle>0</outer_angle>
+        <falloff>0</falloff>
+      </spot>
+    </light>
+    <gravity>0 0 -9.8</gravity>
+    <magnetic_field>6e-06 2.3e-05 -4.2e-05</magnetic_field>
+    <atmosphere type='adiabatic'/>
+    <physics type='ode'>
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1</real_time_factor>
+      <real_time_update_rate>1000</real_time_update_rate>
+    </physics>
+    <scene>
+      <ambient>0.4 0.4 0.4 1</ambient>
+      <background>0.7 0.7 0.7 1</background>
+      <shadows>1</shadows>
+    </scene>
+    <audio>
+      <device>default</device>
+    </audio>
+    <wind/>
+    <spherical_coordinates>
+      <surface_model>EARTH_WGS84</surface_model>
+      <latitude_deg>0</latitude_deg>
+      <longitude_deg>0</longitude_deg>
+      <elevation>0</elevation>
+      <heading_deg>0</heading_deg>
+    </spherical_coordinates>
+    <model name='skybox'>
+      <static>1</static>
+      <link name='body'>
+        <visual name='visual'>
+          <cast_shadows>0</cast_shadows>
+          <material>
+            <lighting>0</lighting>
+          </material>
+          <geometry>
+            <mesh>
+              <uri>model://skybox/meshes/skybox.dae</uri>
+            </mesh>
+          </geometry>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+      <pose>-29.0308 -0.32433 0 0 -0 0</pose>
+    </model>
+    <model name='carpark'>
+      <static>1</static>
+      <link name='carpark_link'>
+        <visual name='carpark_visual'>
+          <cast_shadows>0</cast_shadows>
+          <pose>0 0 0 0 -0 0</pose>
+          <geometry>
+            <mesh>
+              <uri>model://carpark/meshes/carpark.dae</uri>
+            </mesh>
+          </geometry>
+        </visual>
+        <collision name='carpark_collision_ground'>
+          <pose>0 0 0 0 -0 0</pose>
+          <geometry>
+            <mesh>
+              <uri>model://carpark/meshes/carpark_floor.dae</uri>
+            </mesh>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <collision name='carpark_collision_sidewalk'>
+          <pose>0 0 0 0 -0 0</pose>
+          <geometry>
+            <mesh>
+              <uri>model://carpark/meshes/carpark_sidewalk.dae</uri>
+            </mesh>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <collision name='carpark_collision_objects'>
+          <pose>0 0 0 0 -0 0</pose>
+          <geometry>
+            <mesh>
+              <uri>model://carpark/meshes/carpark_objects.dae</uri>
+            </mesh>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+      <pose>-8.96009 5.08264 0 0 -0 0</pose>
+    </model>
+    <light name='user_directional_light_0' type='directional'>
+      <pose>-92.6196 -75.8824 1 0 -0 0</pose>
+      <diffuse>0.5 0.5 0.5 1</diffuse>
+      <specular>0.1 0.1 0.1 1</specular>
+      <direction>0.1 0.1 -0.9</direction>
+      <attenuation>
+        <range>20</range>
+        <constant>0.5</constant>
+        <linear>0.01</linear>
+        <quadratic>0.001</quadratic>
+      </attenuation>
+      <cast_shadows>1</cast_shadows>
+    </light>
+    <light name='user_directional_light_1' type='directional'>
+      <pose>-102.187 -36.4025 1 0 -0 0</pose>
+      <diffuse>0.5 0.5 0.5 1</diffuse>
+      <specular>0.1 0.1 0.1 1</specular>
+      <direction>0.1 0.1 -0.9</direction>
+      <attenuation>
+        <range>20</range>
+        <constant>0.5</constant>
+        <linear>0.01</linear>
+        <quadratic>0.001</quadratic>
+      </attenuation>
+      <cast_shadows>1</cast_shadows>
+    </light>
+    <model name='joker'>
+      <link name='link'>
+        <inertial>
+          <pose>0 -0.1 0.95 0 -0 0</pose>
+          <mass>80</mass>
+          <inertia>
+            <ixx>24.88</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>25.73</iyy>
+            <iyz>0</iyz>
+            <izz>2.48</izz>
+          </inertia>
+        </inertial>
+        <collision name='bottom'>
+          <pose>0 -0.1 0.01 0 -0 0</pose>
+          <geometry>
+            <box>
+              <size>0.5 0.35 0.02</size>
+            </box>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <collision name='joker'>
+          <pose>0 0 0.02 0.04 -0 0</pose>
+          <geometry>
+            <mesh>
+              <uri>model://joker/meshes/joker2.dae</uri>
+            </mesh>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <visual name='visual'>
+          <pose>0 0 0.2 0.04 -0 0</pose>
+          <geometry>
+            <mesh>
+              <uri>model://joker/meshes/joker2.dae</uri>
+            </mesh>
+          </geometry>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+      <pose>0.434854 -0.296141 0 0 -0 0</pose>
+    </model>
+    <model name='jokerbot'>
+      <static>0</static>
+      <link name='jokerbot_link'>
+        <visual name='jokerbot_visual'>
+          <geometry>
+            <mesh>
+              <uri>model://jokerbot/meshes/jokerbot.dae</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+        </visual>
+        <collision name='jokerbot_collision'>
+          <geometry>
+            <mesh>
+              <uri>model://jokerbot/meshes/jokerbot.dae</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <self_collide>0</self_collide>
+        <inertial>
+          <pose>0 0 0 0 -0 0</pose>
+          <inertia>
+            <ixx>1</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>1</iyy>
+            <iyz>0</iyz>
+            <izz>1</izz>
+          </inertia>
+          <mass>1</mass>
+        </inertial>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+      <pose>-93.6474 -75.4837 0 0 -0 0</pose>
+    </model>
+    <model name='jokerbot_clone'>
+      <static>0</static>
+      <link name='jokerbot_link'>
+        <visual name='jokerbot_visual'>
+          <geometry>
+            <mesh>
+              <uri>model://jokerbot/meshes/jokerbot.dae</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+        </visual>
+        <collision name='jokerbot_collision'>
+          <geometry>
+            <mesh>
+              <uri>model://jokerbot/meshes/jokerbot.dae</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <self_collide>0</self_collide>
+        <inertial>
+          <pose>0 0 0 0 -0 0</pose>
+          <inertia>
+            <ixx>1</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>1</iyy>
+            <iyz>0</iyz>
+            <izz>1</izz>
+          </inertia>
+          <mass>1</mass>
+        </inertial>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+      <pose>-99.5028 -72.9023 0.473986 8.7e-05 -0.029559 1.5459</pose>
+    </model>
+    <model name='jokerbot_clone_0'>
+      <static>0</static>
+      <link name='jokerbot_link'>
+        <visual name='jokerbot_visual'>
+          <geometry>
+            <mesh>
+              <uri>model://jokerbot/meshes/jokerbot.dae</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+        </visual>
+        <collision name='jokerbot_collision'>
+          <geometry>
+            <mesh>
+              <uri>model://jokerbot/meshes/jokerbot.dae</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <self_collide>0</self_collide>
+        <inertial>
+          <pose>0 0 0 0 -0 0</pose>
+          <inertia>
+            <ixx>1</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>1</iyy>
+            <iyz>0</iyz>
+            <izz>1</izz>
+          </inertia>
+          <mass>1</mass>
+        </inertial>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+      <pose>-87.8979 -73.2524 0.473986 8.7e-05 -0.029559 1.5459</pose>
+    </model>
+    <model name='jokerbot_clone_1'>
+      <static>0</static>
+      <link name='jokerbot_link'>
+        <visual name='jokerbot_visual'>
+          <geometry>
+            <mesh>
+              <uri>model://jokerbot/meshes/jokerbot.dae</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+        </visual>
+        <collision name='jokerbot_collision'>
+          <geometry>
+            <mesh>
+              <uri>model://jokerbot/meshes/jokerbot.dae</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <self_collide>0</self_collide>
+        <inertial>
+          <pose>0 0 0 0 -0 0</pose>
+          <inertia>
+            <ixx>1</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>1</iyy>
+            <iyz>0</iyz>
+            <izz>1</izz>
+          </inertia>
+          <mass>1</mass>
+        </inertial>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+      <pose>-103.737 -66.7671 0.473986 8.7e-05 -0.029559 1.5459</pose>
+    </model>
+    <model name='jokerbot_clone_2'>
+      <static>0</static>
+      <link name='jokerbot_link'>
+        <visual name='jokerbot_visual'>
+          <geometry>
+            <mesh>
+              <uri>model://jokerbot/meshes/jokerbot.dae</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+        </visual>
+        <collision name='jokerbot_collision'>
+          <geometry>
+            <mesh>
+              <uri>model://jokerbot/meshes/jokerbot.dae</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <self_collide>0</self_collide>
+        <inertial>
+          <pose>0 0 0 0 -0 0</pose>
+          <inertia>
+            <ixx>1</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>1</iyy>
+            <iyz>0</iyz>
+            <izz>1</izz>
+          </inertia>
+          <mass>1</mass>
+        </inertial>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+      <pose>-82.8461 -65.5739 0.473986 8.7e-05 -0.029559 1.5459</pose>
+    </model>
+    <model name='penguin_bomb'>
+      <static>0</static>
+      <link name='penguin_bomb_link'>
+        <visual name='penguin_bomb_visual'>
+          <geometry>
+            <mesh>
+              <uri>model://penguin_bomb/meshes/penguin_bomb.dae</uri>
+              <scale>2.42668 2.42668 2.42668</scale>
+            </mesh>
+          </geometry>
+        </visual>
+        <collision name='penguin_bomb_collision'>
+          <geometry>
+            <mesh>
+              <uri>model://penguin_bomb/meshes/penguin_bomb.dae</uri>
+              <scale>2.42668 2.42668 2.42668</scale>
+            </mesh>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <self_collide>0</self_collide>
+        <inertial>
+          <pose>0 0 0 0 -0 0</pose>
+          <inertia>
+            <ixx>1</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>1</iyy>
+            <iyz>0</iyz>
+            <izz>1</izz>
+          </inertia>
+          <mass>1</mass>
+        </inertial>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+      <pose>-112.567 -117.278 0 0 -0 0</pose>
+    </model>
+    <model name='acid_barrel'>
+      <pose>-18.3435 -9.34661 0 0 -0 1.57</pose>
+      <static>0</static>
+      <link name='body'>
+        <inertial>
+          <mass>1</mass>
+          <inertia>
+            <ixx>0.166667</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>0.166667</iyy>
+            <iyz>0</iyz>
+            <izz>0.166667</izz>
+          </inertia>
+          <pose>0 0 0 0 -0 0</pose>
+        </inertial>
+        <collision name='collision'>
+          <geometry>
+            <mesh>
+              <uri>model://explosive_barrel/meshes/explosive_barrel.dae</uri>
+            </mesh>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <visual name='visual'>
+          <geometry>
+            <mesh>
+              <uri>model://explosive_barrel/meshes/explosive_barrel.dae</uri>
+            </mesh>
+          </geometry>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+        <cast_shadows>0</cast_shadows>
+      </link>
+    </model>
+    <model name='acid_barrel_clone'>
+      <pose>-8.98867 -8.32565 0.754684 -0.000345 -0 1.60862</pose>
+      <static>0</static>
+      <link name='body'>
+        <inertial>
+          <mass>1</mass>
+          <inertia>
+            <ixx>0.166667</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>0.166667</iyy>
+            <iyz>0</iyz>
+            <izz>0.166667</izz>
+          </inertia>
+          <pose>0 0 0 0 -0 0</pose>
+        </inertial>
+        <collision name='collision'>
+          <geometry>
+            <mesh>
+              <uri>model://explosive_barrel/meshes/explosive_barrel.dae</uri>
+            </mesh>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <visual name='visual'>
+          <geometry>
+            <mesh>
+              <uri>model://explosive_barrel/meshes/explosive_barrel.dae</uri>
+            </mesh>
+          </geometry>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+        <cast_shadows>0</cast_shadows>
+      </link>
+    </model>
+    <model name='acid_barrel_clone_0'>
+      <pose>-11.5738 -11.0409 0.754684 -0.000345 -0 1.60862</pose>
+      <static>0</static>
+      <link name='body'>
+        <inertial>
+          <mass>1</mass>
+          <inertia>
+            <ixx>0.166667</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>0.166667</iyy>
+            <iyz>0</iyz>
+            <izz>0.166667</izz>
+          </inertia>
+          <pose>0 0 0 0 -0 0</pose>
+        </inertial>
+        <collision name='collision'>
+          <geometry>
+            <mesh>
+              <uri>model://explosive_barrel/meshes/explosive_barrel.dae</uri>
+            </mesh>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <visual name='visual'>
+          <geometry>
+            <mesh>
+              <uri>model://explosive_barrel/meshes/explosive_barrel.dae</uri>
+            </mesh>
+          </geometry>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+        <cast_shadows>0</cast_shadows>
+      </link>
+    </model>
+    <model name='acid_barrel_clone_1'>
+      <pose>-13.9895 -13.5962 0.754684 -0.000345 -0 1.60862</pose>
+      <static>0</static>
+      <link name='body'>
+        <inertial>
+          <mass>1</mass>
+          <inertia>
+            <ixx>0.166667</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>0.166667</iyy>
+            <iyz>0</iyz>
+            <izz>0.166667</izz>
+          </inertia>
+          <pose>0 0 0 0 -0 0</pose>
+        </inertial>
+        <collision name='collision'>
+          <geometry>
+            <mesh>
+              <uri>model://explosive_barrel/meshes/explosive_barrel.dae</uri>
+            </mesh>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <visual name='visual'>
+          <geometry>
+            <mesh>
+              <uri>model://explosive_barrel/meshes/explosive_barrel.dae</uri>
+            </mesh>
+          </geometry>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+        <cast_shadows>0</cast_shadows>
+      </link>
+    </model>
+    <model name='acid_barrel_clone_2'>
+      <pose>-10.9787 -14.5577 0.754684 -0.000345 -0 1.60862</pose>
+      <static>0</static>
+      <link name='body'>
+        <inertial>
+          <mass>1</mass>
+          <inertia>
+            <ixx>0.166667</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>0.166667</iyy>
+            <iyz>0</iyz>
+            <izz>0.166667</izz>
+          </inertia>
+          <pose>0 0 0 0 -0 0</pose>
+        </inertial>
+        <collision name='collision'>
+          <geometry>
+            <mesh>
+              <uri>model://explosive_barrel/meshes/explosive_barrel.dae</uri>
+            </mesh>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <visual name='visual'>
+          <geometry>
+            <mesh>
+              <uri>model://explosive_barrel/meshes/explosive_barrel.dae</uri>
+            </mesh>
+          </geometry>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+        <cast_shadows>0</cast_shadows>
+      </link>
+    </model>
+    <model name='acid_barrel_clone_3'>
+      <pose>-8.64696 -11.456 0.754684 -0.000345 -0 1.60862</pose>
+      <static>0</static>
+      <link name='body'>
+        <inertial>
+          <mass>1</mass>
+          <inertia>
+            <ixx>0.166667</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>0.166667</iyy>
+            <iyz>0</iyz>
+            <izz>0.166667</izz>
+          </inertia>
+          <pose>0 0 0 0 -0 0</pose>
+        </inertial>
+        <collision name='collision'>
+          <geometry>
+            <mesh>
+              <uri>model://explosive_barrel/meshes/explosive_barrel.dae</uri>
+            </mesh>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <visual name='visual'>
+          <geometry>
+            <mesh>
+              <uri>model://explosive_barrel/meshes/explosive_barrel.dae</uri>
+            </mesh>
+          </geometry>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+        <cast_shadows>0</cast_shadows>
+      </link>
+    </model>
+    <model name='acid_barrel_clone_4'>
+      <pose>-15.1615 -8.74964 0.754684 -0.000345 -0 1.60862</pose>
+      <static>0</static>
+      <link name='body'>
+        <inertial>
+          <mass>1</mass>
+          <inertia>
+            <ixx>0.166667</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>0.166667</iyy>
+            <iyz>0</iyz>
+            <izz>0.166667</izz>
+          </inertia>
+          <pose>0 0 0 0 -0 0</pose>
+        </inertial>
+        <collision name='collision'>
+          <geometry>
+            <mesh>
+              <uri>model://explosive_barrel/meshes/explosive_barrel.dae</uri>
+            </mesh>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <visual name='visual'>
+          <geometry>
+            <mesh>
+              <uri>model://explosive_barrel/meshes/explosive_barrel.dae</uri>
+            </mesh>
+          </geometry>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+        <cast_shadows>0</cast_shadows>
+      </link>
+    </model>
+    <model name='acid_barrel_clone_5'>
+      <pose>-10.7005 -17.374 0.754684 -0.000345 -0 1.60862</pose>
+      <static>0</static>
+      <link name='body'>
+        <inertial>
+          <mass>1</mass>
+          <inertia>
+            <ixx>0.166667</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>0.166667</iyy>
+            <iyz>0</iyz>
+            <izz>0.166667</izz>
+          </inertia>
+          <pose>0 0 0 0 -0 0</pose>
+        </inertial>
+        <collision name='collision'>
+          <geometry>
+            <mesh>
+              <uri>model://explosive_barrel/meshes/explosive_barrel.dae</uri>
+            </mesh>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <visual name='visual'>
+          <geometry>
+            <mesh>
+              <uri>model://explosive_barrel/meshes/explosive_barrel.dae</uri>
+            </mesh>
+          </geometry>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+        <cast_shadows>0</cast_shadows>
+      </link>
+    </model>
+    <model name='acid_barrel_clone_7'>
+      <pose>-17.7095 -13.5981 0.754684 -0.000345 -0 1.60862</pose>
+      <static>0</static>
+      <link name='body'>
+        <inertial>
+          <mass>1</mass>
+          <inertia>
+            <ixx>0.166667</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>0.166667</iyy>
+            <iyz>0</iyz>
+            <izz>0.166667</izz>
+          </inertia>
+          <pose>0 0 0 0 -0 0</pose>
+        </inertial>
+        <collision name='collision'>
+          <geometry>
+            <mesh>
+              <uri>model://explosive_barrel/meshes/explosive_barrel.dae</uri>
+            </mesh>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <visual name='visual'>
+          <geometry>
+            <mesh>
+              <uri>model://explosive_barrel/meshes/explosive_barrel.dae</uri>
+            </mesh>
+          </geometry>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+        <cast_shadows>0</cast_shadows>
+      </link>
+    </model>
+    <model name='acid_barrel_clone_6'>
+      <pose>-23.684 -15.5468 0.754684 -0.000345 -0 1.60862</pose>
+      <static>0</static>
+      <link name='body'>
+        <inertial>
+          <mass>1</mass>
+          <inertia>
+            <ixx>0.166667</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>0.166667</iyy>
+            <iyz>0</iyz>
+            <izz>0.166667</izz>
+          </inertia>
+          <pose>0 0 0 0 -0 0</pose>
+        </inertial>
+        <collision name='collision'>
+          <geometry>
+            <mesh>
+              <uri>model://explosive_barrel/meshes/explosive_barrel.dae</uri>
+            </mesh>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <visual name='visual'>
+          <geometry>
+            <mesh>
+              <uri>model://explosive_barrel/meshes/explosive_barrel.dae</uri>
+            </mesh>
+          </geometry>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+        <cast_shadows>0</cast_shadows>
+      </link>
+    </model>
+    <model name='acid_barrel_clone_8'>
+      <pose>-21.7612 -13.5124 0.754684 -0.000345 -0 1.60862</pose>
+      <static>0</static>
+      <link name='body'>
+        <inertial>
+          <mass>1</mass>
+          <inertia>
+            <ixx>0.166667</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>0.166667</iyy>
+            <iyz>0</iyz>
+            <izz>0.166667</izz>
+          </inertia>
+          <pose>0 0 0 0 -0 0</pose>
+        </inertial>
+        <collision name='collision'>
+          <geometry>
+            <mesh>
+              <uri>model://explosive_barrel/meshes/explosive_barrel.dae</uri>
+            </mesh>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <visual name='visual'>
+          <geometry>
+            <mesh>
+              <uri>model://explosive_barrel/meshes/explosive_barrel.dae</uri>
+            </mesh>
+          </geometry>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+        <cast_shadows>0</cast_shadows>
+      </link>
+    </model>
+    <model name='acid_barrel_clone_9'>
+      <pose>-22.2663 -8.95641 0.754684 -0.000345 -0 1.60862</pose>
+      <static>0</static>
+      <link name='body'>
+        <inertial>
+          <mass>1</mass>
+          <inertia>
+            <ixx>0.166667</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>0.166667</iyy>
+            <iyz>0</iyz>
+            <izz>0.166667</izz>
+          </inertia>
+          <pose>0 0 0 0 -0 0</pose>
+        </inertial>
+        <collision name='collision'>
+          <geometry>
+            <mesh>
+              <uri>model://explosive_barrel/meshes/explosive_barrel.dae</uri>
+            </mesh>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <visual name='visual'>
+          <geometry>
+            <mesh>
+              <uri>model://explosive_barrel/meshes/explosive_barrel.dae</uri>
+            </mesh>
+          </geometry>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+        <cast_shadows>0</cast_shadows>
+      </link>
+    </model>
+    <model name='acid_barrel_clone_10'>
+      <pose>-30.6963 -13.6816 0.754684 -0.000345 -0 1.60862</pose>
+      <static>0</static>
+      <link name='body'>
+        <inertial>
+          <mass>1</mass>
+          <inertia>
+            <ixx>0.166667</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>0.166667</iyy>
+            <iyz>0</iyz>
+            <izz>0.166667</izz>
+          </inertia>
+          <pose>0 0 0 0 -0 0</pose>
+        </inertial>
+        <collision name='collision'>
+          <geometry>
+            <mesh>
+              <uri>model://explosive_barrel/meshes/explosive_barrel.dae</uri>
+            </mesh>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <visual name='visual'>
+          <geometry>
+            <mesh>
+              <uri>model://explosive_barrel/meshes/explosive_barrel.dae</uri>
+            </mesh>
+          </geometry>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+        <cast_shadows>0</cast_shadows>
+      </link>
+    </model>
+    <model name='acid_barrel_clone_12'>
+      <pose>-37.2512 -14.4598 0.754684 -0.000345 -0 1.60862</pose>
+      <static>0</static>
+      <link name='body'>
+        <inertial>
+          <mass>1</mass>
+          <inertia>
+            <ixx>0.166667</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>0.166667</iyy>
+            <iyz>0</iyz>
+            <izz>0.166667</izz>
+          </inertia>
+          <pose>0 0 0 0 -0 0</pose>
+        </inertial>
+        <collision name='collision'>
+          <geometry>
+            <mesh>
+              <uri>model://explosive_barrel/meshes/explosive_barrel.dae</uri>
+            </mesh>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <visual name='visual'>
+          <geometry>
+            <mesh>
+              <uri>model://explosive_barrel/meshes/explosive_barrel.dae</uri>
+            </mesh>
+          </geometry>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+        <cast_shadows>0</cast_shadows>
+      </link>
+    </model>
+    <model name='acid_barrel_clone_13'>
+      <pose>-36.7085 -8.98746 0.754684 -0.000345 -0 1.60862</pose>
+      <static>0</static>
+      <link name='body'>
+        <inertial>
+          <mass>1</mass>
+          <inertia>
+            <ixx>0.166667</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>0.166667</iyy>
+            <iyz>0</iyz>
+            <izz>0.166667</izz>
+          </inertia>
+          <pose>0 0 0 0 -0 0</pose>
+        </inertial>
+        <collision name='collision'>
+          <geometry>
+            <mesh>
+              <uri>model://explosive_barrel/meshes/explosive_barrel.dae</uri>
+            </mesh>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <visual name='visual'>
+          <geometry>
+            <mesh>
+              <uri>model://explosive_barrel/meshes/explosive_barrel.dae</uri>
+            </mesh>
+          </geometry>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+        <cast_shadows>0</cast_shadows>
+      </link>
+    </model>
+    <model name='acid_barrel_clone_14'>
+      <pose>-40.683 -10.3608 0.754684 -0.000345 -0 1.60862</pose>
+      <static>0</static>
+      <link name='body'>
+        <inertial>
+          <mass>1</mass>
+          <inertia>
+            <ixx>0.166667</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>0.166667</iyy>
+            <iyz>0</iyz>
+            <izz>0.166667</izz>
+          </inertia>
+          <pose>0 0 0 0 -0 0</pose>
+        </inertial>
+        <collision name='collision'>
+          <geometry>
+            <mesh>
+              <uri>model://explosive_barrel/meshes/explosive_barrel.dae</uri>
+            </mesh>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <visual name='visual'>
+          <geometry>
+            <mesh>
+              <uri>model://explosive_barrel/meshes/explosive_barrel.dae</uri>
+            </mesh>
+          </geometry>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+        <cast_shadows>0</cast_shadows>
+      </link>
+    </model>
+    <model name='acid_barrel_clone_15'>
+      <pose>-43.8513 -13.6803 0.754677 -0.000353 8e-06 1.60862</pose>
+      <static>0</static>
+      <link name='body'>
+        <inertial>
+          <mass>1</mass>
+          <inertia>
+            <ixx>0.166667</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>0.166667</iyy>
+            <iyz>0</iyz>
+            <izz>0.166667</izz>
+          </inertia>
+          <pose>0 0 0 0 -0 0</pose>
+        </inertial>
+        <collision name='collision'>
+          <geometry>
+            <mesh>
+              <uri>model://explosive_barrel/meshes/explosive_barrel.dae</uri>
+            </mesh>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <visual name='visual'>
+          <geometry>
+            <mesh>
+              <uri>model://explosive_barrel/meshes/explosive_barrel.dae</uri>
+            </mesh>
+          </geometry>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+        <cast_shadows>0</cast_shadows>
+      </link>
+    </model>
+    <model name='acid_barrel_clone_11'>
+      <pose>-32.8433 -9.00482 0.754677 -0.000353 8e-06 1.60862</pose>
+      <static>0</static>
+      <link name='body'>
+        <inertial>
+          <mass>1</mass>
+          <inertia>
+            <ixx>0.166667</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>0.166667</iyy>
+            <iyz>0</iyz>
+            <izz>0.166667</izz>
+          </inertia>
+          <pose>0 0 0 0 -0 0</pose>
+        </inertial>
+        <collision name='collision'>
+          <geometry>
+            <mesh>
+              <uri>model://explosive_barrel/meshes/explosive_barrel.dae</uri>
+            </mesh>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <visual name='visual'>
+          <geometry>
+            <mesh>
+              <uri>model://explosive_barrel/meshes/explosive_barrel.dae</uri>
+            </mesh>
+          </geometry>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+        <cast_shadows>0</cast_shadows>
+      </link>
+    </model>
+    <model name='qr_stand'>
+      <pose>-4.644 0.846471 0 0 -0 1.57</pose>
+      <static>1</static>
+      <link name='body'>
+        <inertial>
+          <mass>1</mass>
+          <inertia>
+            <ixx>0.166667</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>0.166667</iyy>
+            <iyz>0</iyz>
+            <izz>0.166667</izz>
+          </inertia>
+        </inertial>
+        <collision name='collision'>
+          <geometry>
+            <box>
+              <size>0.999999 0.999999 0.999999</size>
+            </box>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <visual name='visual'>
+          <geometry>
+            <mesh>
+              <uri>model://qr_stand/meshes/qr1.dae</uri>
+              <scale>0.326094 0.326094 0.326094</scale>
+            </mesh>
+          </geometry>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+        <cast_shadows>0</cast_shadows>
+      </link>
+    </model>
+    <model name='qr_stand2'>
+      <pose>-55.1093 -1.28797 0 0 -0 1.57</pose>
+      <static>1</static>
+      <link name='body'>
+        <inertial>
+          <mass>1</mass>
+          <inertia>
+            <ixx>0.166667</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>0.166667</iyy>
+            <iyz>0</iyz>
+            <izz>0.166667</izz>
+          </inertia>
+        </inertial>
+        <collision name='collision'>
+          <geometry>
+            <box>
+              <size>0.999999 0.999999 0.999999</size>
+            </box>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <visual name='visual'>
+          <geometry>
+            <mesh>
+              <uri>model://qr_stand2/meshes/qr2.dae</uri>
+              <scale>0.401332 0.401332 0.401332</scale>
+            </mesh>
+          </geometry>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+        <cast_shadows>0</cast_shadows>
+      </link>
+    </model>
+    <model name='green_cloud'>
+      <static>1</static>
+      <link name='carpark_link'>
+        <visual name='carpark_visual'>
+          <geometry>
+            <mesh>
+              <uri>model://green_cloud/meshes/green_cloud.dae</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+      <pose>-134.537 2.25206 0 0 -0 0</pose>
+    </model>
+    <model name='riddler'>
+      <link name='link'>
+        <inertial>
+          <pose>0 -0.1 0.95 0 -0 0</pose>
+          <mass>80</mass>
+          <inertia>
+            <ixx>24.88</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>25.73</iyy>
+            <iyz>0</iyz>
+            <izz>2.48</izz>
+          </inertia>
+        </inertial>
+        <collision name='riddler_floor'>
+          <pose>0 -0.1 0.01 0 -0 0</pose>
+          <geometry>
+            <box>
+              <size>0.5 0.35 0.02</size>
+            </box>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <collision name='riddler_collision'>
+          <pose>0 0 0.02 0.04 -0 0</pose>
+          <geometry>
+            <mesh>
+              <uri>model://riddler/meshes/riddler.dae</uri>
+            </mesh>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <visual name='deadpool_visual'>
+          <pose>0 0 0.2 0.04 -0 0</pose>
+          <geometry>
+            <mesh>
+              <uri>model://riddler/meshes/riddler.dae</uri>
+            </mesh>
+          </geometry>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+      <pose>-129.33 -0.688817 0 0 -0 0</pose>
+    </model>
+    <model name='qr_stand3'>
+      <pose>-84.4562 -37.547 0 0 -0 1.57</pose>
+      <static>1</static>
+      <link name='body'>
+        <inertial>
+          <mass>1</mass>
+          <inertia>
+            <ixx>0.166667</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>0.166667</iyy>
+            <iyz>0</iyz>
+            <izz>0.166667</izz>
+          </inertia>
+        </inertial>
+        <collision name='collision'>
+          <geometry>
+            <box>
+              <size>1 1 1</size>
+            </box>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <visual name='visual'>
+          <geometry>
+            <mesh>
+              <uri>model://qr_stand3/meshes/qr3.dae</uri>
+              <scale>0.585245 0.585245 0.585245</scale>
+            </mesh>
+          </geometry>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+        <cast_shadows>0</cast_shadows>
+      </link>
+    </model>
+    <model name='qr_done'>
+      <pose>-105.638 -91.2062 0 0 -0 1.57</pose>
+      <static>1</static>
+      <link name='body'>
+        <inertial>
+          <mass>1</mass>
+          <inertia>
+            <ixx>0.166667</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>0.166667</iyy>
+            <iyz>0</iyz>
+            <izz>0.166667</izz>
+          </inertia>
+        </inertial>
+        <collision name='collision'>
+          <geometry>
+            <box>
+              <size>1 1 1</size>
+            </box>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <visual name='visual'>
+          <geometry>
+            <mesh>
+              <uri>model://qr_done/meshes/qr_done.dae</uri>
+              <scale>0.447589 0.447589 0.447589</scale>
+            </mesh>
+          </geometry>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+        <cast_shadows>0</cast_shadows>
+      </link>
+    </model>
+    <model name='qr_stand4'>
+      <pose>-163.923 -82.5724 0 0 -0 1.57</pose>
+      <static>1</static>
+      <link name='body'>
+        <inertial>
+          <mass>1</mass>
+          <inertia>
+            <ixx>0.166667</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>0.166667</iyy>
+            <iyz>0</iyz>
+            <izz>0.166667</izz>
+          </inertia>
+        </inertial>
+        <collision name='collision'>
+          <geometry>
+            <box>
+              <size>1 1 1</size>
+            </box>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <visual name='visual'>
+          <geometry>
+            <mesh>
+              <uri>model://qr_stand4/meshes/qr4.dae</uri>
+              <scale>0.55266 0.55266 0.55266</scale>
+            </mesh>
+          </geometry>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+        <cast_shadows>0</cast_shadows>
+      </link>
+    </model>
+    <model name='qr_done_0'>
+      <pose>-122.986 -33.414 0 0 -0 1.57</pose>
+      <static>1</static>
+      <link name='body'>
+        <inertial>
+          <mass>1</mass>
+          <inertia>
+            <ixx>0.166667</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>0.166667</iyy>
+            <iyz>0</iyz>
+            <izz>0.166667</izz>
+          </inertia>
+        </inertial>
+        <collision name='collision'>
+          <geometry>
+            <box>
+              <size>1 1 1</size>
+            </box>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <visual name='visual'>
+          <geometry>
+            <mesh>
+              <uri>model://qr_done/meshes/qr_done.dae</uri>
+              <scale>0.482023 0.482023 0.482023</scale>
+            </mesh>
+          </geometry>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+        <cast_shadows>0</cast_shadows>
+      </link>
+    </model>
+    <model name='qr_stand5'>
+      <pose>-121.56 20.0104 0 0 -0 1.57</pose>
+      <static>1</static>
+      <link name='body'>
+        <inertial>
+          <mass>1</mass>
+          <inertia>
+            <ixx>0.166667</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>0.166667</iyy>
+            <iyz>0</iyz>
+            <izz>0.166667</izz>
+          </inertia>
+        </inertial>
+        <collision name='collision'>
+          <geometry>
+            <box>
+              <size>1 1 1</size>
+            </box>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <visual name='visual'>
+          <geometry>
+            <mesh>
+              <uri>model://qr_stand5/meshes/qr5.dae</uri>
+              <scale>0.424194 0.424194 0.424194</scale>
+            </mesh>
+          </geometry>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+        <cast_shadows>0</cast_shadows>
+      </link>
+    </model>
+    <model name='qr_done_1'>
+      <pose>-124.221 27.5132 0 0 -0 1.57</pose>
+      <static>1</static>
+      <link name='body'>
+        <inertial>
+          <mass>1</mass>
+          <inertia>
+            <ixx>0.166667</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>0.166667</iyy>
+            <iyz>0</iyz>
+            <izz>0.166667</izz>
+          </inertia>
+        </inertial>
+        <collision name='collision'>
+          <geometry>
+            <box>
+              <size>1 1 1</size>
+            </box>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <visual name='visual'>
+          <geometry>
+            <mesh>
+              <uri>model://qr_done/meshes/qr_done.dae</uri>
+              <scale>0.573346 0.573346 0.573346</scale>
+            </mesh>
+          </geometry>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+        <cast_shadows>0</cast_shadows>
+      </link>
+    </model>
+    <model name='qr_stand6'>
+      <pose>-117.192 -18.2997 0 0 -0 1.57</pose>
+      <static>1</static>
+      <link name='body'>
+        <inertial>
+          <mass>1</mass>
+          <inertia>
+            <ixx>0.166667</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>0.166667</iyy>
+            <iyz>0</iyz>
+            <izz>0.166667</izz>
+          </inertia>
+        </inertial>
+        <collision name='collision'>
+          <geometry>
+            <box>
+              <size>1 1 1</size>
+            </box>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <visual name='visual'>
+          <geometry>
+            <mesh>
+              <uri>model://qr_stand6/meshes/qr6.dae</uri>
+              <scale>0.467538 0.467538 0.467538</scale>
+            </mesh>
+          </geometry>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+        <cast_shadows>0</cast_shadows>
+      </link>
+    </model>
+    <model name='qr_stand7'>
+      <pose>-180.223 34.7413 0 0 -0 1.57</pose>
+      <static>1</static>
+      <link name='body'>
+        <inertial>
+          <mass>1</mass>
+          <inertia>
+            <ixx>0.166667</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>0.166667</iyy>
+            <iyz>0</iyz>
+            <izz>0.166667</izz>
+          </inertia>
+        </inertial>
+        <collision name='collision'>
+          <geometry>
+            <box>
+              <size>1 1 1</size>
+            </box>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <visual name='visual'>
+          <geometry>
+            <mesh>
+              <uri>model://qr_stand7/meshes/qr7.dae</uri>
+              <scale>0.506999 0.506999 0.506999</scale>
+            </mesh>
+          </geometry>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+        <cast_shadows>0</cast_shadows>
+      </link>
+    </model>
+    <light name='user_directional_light_2' type='directional'>
+      <pose>-102.588 -39.8109 1 0 -0 0</pose>
+      <diffuse>0.5 0.5 0.5 1</diffuse>
+      <specular>0.1 0.1 0.1 1</specular>
+      <direction>0.1 0.1 -0.9</direction>
+      <attenuation>
+        <range>20</range>
+        <constant>0.5</constant>
+        <linear>0.01</linear>
+        <quadratic>0.001</quadratic>
+      </attenuation>
+      <cast_shadows>1</cast_shadows>
+    </light>
+    <light name='user_directional_light_3' type='directional'>
+      <pose>-105.618 -90.525 1 0 -0 0</pose>
+      <diffuse>0.5 0.5 0.5 1</diffuse>
+      <specular>0.1 0.1 0.1 1</specular>
+      <direction>0.1 0.1 -0.9</direction>
+      <attenuation>
+        <range>20</range>
+        <constant>0.5</constant>
+        <linear>0.01</linear>
+        <quadratic>0.001</quadratic>
+      </attenuation>
+      <cast_shadows>1</cast_shadows>
+    </light>
+    <light name='user_directional_light_4' type='directional'>
+      <pose>-163.62 -84.2698 1 0 -0 0</pose>
+      <diffuse>0.5 0.5 0.5 1</diffuse>
+      <specular>0.1 0.1 0.1 1</specular>
+      <direction>0.1 0.1 -0.9</direction>
+      <attenuation>
+        <range>20</range>
+        <constant>0.5</constant>
+        <linear>0.01</linear>
+        <quadratic>0.001</quadratic>
+      </attenuation>
+      <cast_shadows>1</cast_shadows>
+    </light>
+    <light name='user_directional_light_5' type='directional'>
+      <pose>-121.392 -30.9946 1 0 -0 0</pose>
+      <diffuse>0.5 0.5 0.5 1</diffuse>
+      <specular>0.1 0.1 0.1 1</specular>
+      <direction>0.1 0.1 -0.9</direction>
+      <attenuation>
+        <range>20</range>
+        <constant>0.5</constant>
+        <linear>0.01</linear>
+        <quadratic>0.001</quadratic>
+      </attenuation>
+      <cast_shadows>1</cast_shadows>
+    </light>
+    <light name='user_directional_light_6' type='directional'>
+      <pose>-116.955 -18.5989 1 0 -0 0</pose>
+      <diffuse>0.5 0.5 0.5 1</diffuse>
+      <specular>0.1 0.1 0.1 1</specular>
+      <direction>0.1 0.1 -0.9</direction>
+      <attenuation>
+        <range>20</range>
+        <constant>0.5</constant>
+        <linear>0.01</linear>
+        <quadratic>0.001</quadratic>
+      </attenuation>
+      <cast_shadows>1</cast_shadows>
+    </light>
+    <light name='user_directional_light_7' type='directional'>
+      <pose>-117.953 21.7939 1 0 -0 0</pose>
+      <diffuse>0.5 0.5 0.5 1</diffuse>
+      <specular>0.1 0.1 0.1 1</specular>
+      <direction>0.1 0.1 -0.9</direction>
+      <attenuation>
+        <range>20</range>
+        <constant>0.5</constant>
+        <linear>0.01</linear>
+        <quadratic>0.001</quadratic>
+      </attenuation>
+      <cast_shadows>1</cast_shadows>
+    </light>
+    <light name='user_directional_light_8' type='directional'>
+      <pose>-123.824 26.8981 1 0 -0 0</pose>
+      <diffuse>0.5 0.5 0.5 1</diffuse>
+      <specular>0.1 0.1 0.1 1</specular>
+      <direction>0.1 0.1 -0.9</direction>
+      <attenuation>
+        <range>20</range>
+        <constant>0.5</constant>
+        <linear>0.01</linear>
+        <quadratic>0.001</quadratic>
+      </attenuation>
+      <cast_shadows>1</cast_shadows>
+    </light>
+    <light name='user_directional_light_9' type='directional'>
+      <pose>-178.605 35.0364 1 0 -0 0</pose>
+      <diffuse>0.5 0.5 0.5 1</diffuse>
+      <specular>0.1 0.1 0.1 1</specular>
+      <direction>0.1 0.1 -0.9</direction>
+      <attenuation>
+        <range>20</range>
+        <constant>0.5</constant>
+        <linear>0.01</linear>
+        <quadratic>0.001</quadratic>
+      </attenuation>
+      <cast_shadows>1</cast_shadows>
+    </light>
+    <light name='user_directional_light_10' type='directional'>
+      <pose>-55.6749 -0.124755 1 0 -0 0</pose>
+      <diffuse>0.5 0.5 0.5 1</diffuse>
+      <specular>0.1 0.1 0.1 1</specular>
+      <direction>0.1 0.1 -0.9</direction>
+      <attenuation>
+        <range>20</range>
+        <constant>0.5</constant>
+        <linear>0.01</linear>
+        <quadratic>0.001</quadratic>
+      </attenuation>
+      <cast_shadows>1</cast_shadows>
+    </light>
+    <light name='user_directional_light_11' type='directional'>
+      <pose>-5.31806 1.18421 1 0 -0 0</pose>
+      <diffuse>0.5 0.5 0.5 1</diffuse>
+      <specular>0.1 0.1 0.1 1</specular>
+      <direction>0.1 0.1 -0.9</direction>
+      <attenuation>
+        <range>20</range>
+        <constant>0.5</constant>
+        <linear>0.01</linear>
+        <quadratic>0.001</quadratic>
+      </attenuation>
+      <cast_shadows>1</cast_shadows>
+    </light>
+    <state world_name='default'>
+      <sim_time>3437 818000000</sim_time>
+      <real_time>5815 643190387</real_time>
+      <wall_time>1766392075 368807607</wall_time>
+      <iterations>3437818</iterations>
+      <model name='acid_barrel'>
+        <pose>-18.352 -9.36165 0.75468 -0.000337 -8e-06 1.60862</pose>
+        <scale>1 1 1</scale>
+        <link name='body'>
+          <pose>-18.352 -9.36165 0.75468 -0.000337 -8e-06 1.60862</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>1e-06 -3e-06 -3.37053 -1.33238 1.39128 -3.14159</acceleration>
+          <wrench>1e-06 -3e-06 -3.37053 0 -0 0</wrench>
+        </link>
+      </model>
+      <model name='acid_barrel_clone'>
+        <pose>-8.98867 -8.32565 0.613169 -0.000345 -0 1.60862</pose>
+        <scale>1 1 1</scale>
+        <link name='body'>
+          <pose>-8.98867 -8.32565 0.613169 -0.000345 -0 1.60862</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>3e-06 -2.3e-05 3.02068 1.15745 -0.881536 3.14159</acceleration>
+          <wrench>3e-06 -2.3e-05 3.02068 0 -0 0</wrench>
+        </link>
+      </model>
+      <model name='acid_barrel_clone_0'>
+        <pose>-11.5738 -11.0409 0.613169 -0.000345 -0 1.60862</pose>
+        <scale>1 1 1</scale>
+        <link name='body'>
+          <pose>-11.5738 -11.0409 0.613169 -0.000345 -0 1.60862</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>3e-06 -2.3e-05 3.02068 1.15745 -0.881536 3.14159</acceleration>
+          <wrench>3e-06 -2.3e-05 3.02068 0 -0 0</wrench>
+        </link>
+      </model>
+      <model name='acid_barrel_clone_1'>
+        <pose>-13.9895 -13.5962 0.754684 -0.000345 -0 1.60862</pose>
+        <scale>1 1 1</scale>
+        <link name='body'>
+          <pose>-13.9895 -13.5962 0.754684 -0.000345 -0 1.60862</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>-0 0 19.5946 0.002658 0.001407 -0</acceleration>
+          <wrench>-0 0 19.5946 0 -0 0</wrench>
+        </link>
+      </model>
+      <model name='acid_barrel_clone_10'>
+        <pose>-30.6944 -13.6886 0.613169 -0.000345 -0 1.60052</pose>
+        <scale>1 1 1</scale>
+        <link name='body'>
+          <pose>-30.6944 -13.6886 0.613169 -0.000345 -0 1.60052</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>1.4e-05 1.2e-05 -6.32147 1.89674 -0.186631 -5e-06</acceleration>
+          <wrench>1.4e-05 1.2e-05 -6.32147 0 -0 0</wrench>
+        </link>
+      </model>
+      <model name='acid_barrel_clone_11'>
+        <pose>-32.8433 -9.00482 0.61317 -0.000345 -0 1.60862</pose>
+        <scale>1 1 1</scale>
+        <link name='body'>
+          <pose>-32.8433 -9.00482 0.61317 -0.000345 -0 1.60862</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>1.8e-05 -1.7e-05 13.8602 -2.03516 0.981808 -3.14159</acceleration>
+          <wrench>1.8e-05 -1.7e-05 13.8602 0 -0 0</wrench>
+        </link>
+      </model>
+      <model name='acid_barrel_clone_12'>
+        <pose>-37.2512 -14.4598 0.613169 -0.000345 -0 1.60862</pose>
+        <scale>1 1 1</scale>
+        <link name='body'>
+          <pose>-37.2512 -14.4598 0.613169 -0.000345 -0 1.60862</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>-1.5e-05 2.5e-05 11.8326 0.531011 -0.70332 -2e-06</acceleration>
+          <wrench>-1.5e-05 2.5e-05 11.8326 0 -0 0</wrench>
+        </link>
+      </model>
+      <model name='acid_barrel_clone_13'>
+        <pose>-36.7085 -8.98747 0.613169 -0.000345 -0 1.60863</pose>
+        <scale>1 1 1</scale>
+        <link name='body'>
+          <pose>-36.7085 -8.98747 0.613169 -0.000345 -0 1.60863</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>-3e-06 2.1e-05 -1.3948 1.33864 -1.21301 -3.14159</acceleration>
+          <wrench>-3e-06 2.1e-05 -1.3948 0 -0 0</wrench>
+        </link>
+      </model>
+      <model name='acid_barrel_clone_14'>
+        <pose>-40.683 -10.3608 0.613169 -0.000345 -0 1.60862</pose>
+        <scale>1 1 1</scale>
+        <link name='body'>
+          <pose>-40.683 -10.3608 0.613169 -0.000345 -0 1.60862</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>1.3e-05 -1.8e-05 11.8424 -0.522486 0.708607 0</acceleration>
+          <wrench>1.3e-05 -1.8e-05 11.8424 0 -0 0</wrench>
+        </link>
+      </model>
+      <model name='acid_barrel_clone_15'>
+        <pose>-43.8513 -13.6803 0.613161 -0.000349 8e-06 1.60862</pose>
+        <scale>1 1 1</scale>
+        <link name='body'>
+          <pose>-43.8513 -13.6803 0.613161 -0.000349 8e-06 1.60862</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>-0 0 -8.10734 1.18046 0.644635 -3.14159</acceleration>
+          <wrench>-0 0 -8.10734 0 -0 0</wrench>
+        </link>
+      </model>
+      <model name='acid_barrel_clone_2'>
+        <pose>-10.9787 -14.5577 0.754684 -0.000345 -0 1.60862</pose>
+        <scale>1 1 1</scale>
+        <link name='body'>
+          <pose>-10.9787 -14.5577 0.754684 -0.000345 -0 1.60862</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>-2e-06 -1e-06 -7.92352 2.49568 -0.681775 -3.14157</acceleration>
+          <wrench>-2e-06 -1e-06 -7.92352 0 -0 0</wrench>
+        </link>
+      </model>
+      <model name='acid_barrel_clone_3'>
+        <pose>-8.64696 -11.456 0.613169 -0.000345 -0 1.60862</pose>
+        <scale>1 1 1</scale>
+        <link name='body'>
+          <pose>-8.64696 -11.456 0.613169 -0.000345 -0 1.60862</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>3e-06 -2.3e-05 3.02068 1.15745 -0.881536 3.14159</acceleration>
+          <wrench>3e-06 -2.3e-05 3.02068 0 -0 0</wrench>
+        </link>
+      </model>
+      <model name='acid_barrel_clone_4'>
+        <pose>-15.1615 -8.74964 0.754676 -0.000354 4e-06 1.60862</pose>
+        <scale>1 1 1</scale>
+        <link name='body'>
+          <pose>-15.1615 -8.74964 0.754676 -0.000354 4e-06 1.60862</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>-0 0 -7.87627 -0.555089 -0.635862 3.14159</acceleration>
+          <wrench>-0 0 -7.87627 0 -0 0</wrench>
+        </link>
+      </model>
+      <model name='acid_barrel_clone_5'>
+        <pose>-10.666 -17.4444 0.754684 -0.000345 -0 1.5918</pose>
+        <scale>1 1 1</scale>
+        <link name='body'>
+          <pose>-10.666 -17.4444 0.754684 -0.000345 -0 1.5918</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 -1e-06 -5e-06 -1.1e-05 0</acceleration>
+          <wrench>0 0 -1e-06 0 -0 0</wrench>
+        </link>
+      </model>
+      <model name='acid_barrel_clone_6'>
+        <pose>-23.8415 -15.2426 0.709582 0.091436 0.061176 1.53934</pose>
+        <scale>1 1 1</scale>
+        <link name='body'>
+          <pose>-23.8415 -15.2426 0.709582 0.091436 0.061176 1.53934</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>-2.69625 -0.975503 -1.67594 -3.10837 1.0764 1.722</acceleration>
+          <wrench>-2.69625 -0.975503 -1.67594 0 -0 0</wrench>
+        </link>
+      </model>
+      <model name='acid_barrel_clone_7'>
+        <pose>-17.7095 -13.5981 0.61316 -0.000345 -0 1.60862</pose>
+        <scale>1 1 1</scale>
+        <link name='body'>
+          <pose>-17.7095 -13.5981 0.61316 -0.000345 -0 1.60862</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 -9.8 0 -0 0</acceleration>
+          <wrench>0 0 -9.8 0 -0 0</wrench>
+        </link>
+      </model>
+      <model name='acid_barrel_clone_8'>
+        <pose>-21.7612 -13.5124 0.613169 -0.000345 -0 1.60862</pose>
+        <scale>1 1 1</scale>
+        <link name='body'>
+          <pose>-21.7612 -13.5124 0.613169 -0.000345 -0 1.60862</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 -9.79907 -0.000377 3e-05 0</acceleration>
+          <wrench>0 0 -9.79907 0 -0 0</wrench>
+        </link>
+      </model>
+      <model name='acid_barrel_clone_9'>
+        <pose>-22.2663 -8.95641 0.613169 -0.000345 -0 1.60862</pose>
+        <scale>1 1 1</scale>
+        <link name='body'>
+          <pose>-22.2663 -8.95641 0.613169 -0.000345 -0 1.60862</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>-3e-06 2.3e-05 -1.50825 0.988989 -1.12959 -3.14159</acceleration>
+          <wrench>-3e-06 2.3e-05 -1.50825 0 -0 0</wrench>
+        </link>
+      </model>
+      <model name='carpark'>
+        <pose>-27.0943 0.118514 -0.844643 0 -0 0</pose>
+        <scale>1 1 1</scale>
+        <link name='carpark_link'>
+          <pose>-27.0943 0.118514 -0.844643 0 -0 0</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 0 0 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
+        </link>
+      </model>
+      <model name='green_cloud'>
+        <pose>-37.645 -2.17574 0 0 -0 0</pose>
+        <scale>1 1 1</scale>
+        <link name='carpark_link'>
+          <pose>-37.645 -2.17574 0 0 -0 0</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 0 0 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
+        </link>
+      </model>
+      <model name='joker'>
+        <pose>-93.5641 -79.5011 0.45221 -0.027084 0.044214 3.13808</pose>
+        <scale>1 1 1</scale>
+        <link name='link'>
+          <pose>-93.5641 -79.5011 0.45221 -0.027084 0.044214 3.13808</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>-23.4684 4.73743 0.852981 -0.783488 -0.175602 -2.87959</acceleration>
+          <wrench>-1877.47 378.995 68.2384 0 -0 0</wrench>
+        </link>
+      </model>
+      <model name='jokerbot'>
+        <pose>-93.6903 -74.4356 0.473994 8.8e-05 -0.029559 1.54593</pose>
+        <scale>1 1 1</scale>
+        <link name='jokerbot_link'>
+          <pose>-93.6903 -74.4356 0.473994 8.8e-05 -0.029559 1.54593</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>-0.007913 -0.001986 18.9215 0.259677 -0.470468 -0.001654</acceleration>
+          <wrench>-0.007913 -0.001986 18.9215 0 -0 0</wrench>
+        </link>
+      </model>
+      <model name='jokerbot_clone'>
+        <pose>-99.5028 -72.9039 0.479363 8.7e-05 -0.029559 1.54594</pose>
+        <scale>1 1 1</scale>
+        <link name='jokerbot_link'>
+          <pose>-99.5028 -72.9039 0.479363 8.7e-05 -0.029559 1.54594</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 -9.8 0 -0 0</acceleration>
+          <wrench>0 0 -9.8 0 -0 0</wrench>
+        </link>
+      </model>
+      <model name='jokerbot_clone_0'>
+        <pose>-87.8979 -73.2531 0.478144 8.5e-05 -0.029562 1.54595</pose>
+        <scale>1 1 1</scale>
+        <link name='jokerbot_link'>
+          <pose>-87.8979 -73.2531 0.478144 8.5e-05 -0.029562 1.54595</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>-0.0277 0.001614 -5.53052 -2.36876 -1.35779 -3.1359</acceleration>
+          <wrench>-0.0277 0.001614 -5.53052 0 -0 0</wrench>
+        </link>
+      </model>
+      <model name='jokerbot_clone_1'>
+        <pose>-103.737 -66.7682 0.500911 8.6e-05 -0.029559 1.54599</pose>
+        <scale>1 1 1</scale>
+        <link name='jokerbot_link'>
+          <pose>-103.737 -66.7682 0.500911 8.6e-05 -0.029559 1.54599</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>-0.000159 0.016849 -8.17826 0.705087 -0.017484 0.000251</acceleration>
+          <wrench>-0.000159 0.016849 -8.17826 0 -0 0</wrench>
+        </link>
+      </model>
+      <model name='jokerbot_clone_2'>
+        <pose>-82.8461 -65.574 0.505104 8.7e-05 -0.029559 1.5459</pose>
+        <scale>1 1 1</scale>
+        <link name='jokerbot_link'>
+          <pose>-82.8461 -65.574 0.505104 8.7e-05 -0.029559 1.5459</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>-0 0 0 -0 -0 -0</acceleration>
+          <wrench>-0 0 0 0 -0 0</wrench>
+        </link>
+      </model>
+      <model name='penguin_bomb'>
+        <pose>-152.487 -78.3771 0.448978 0.003511 6.1e-05 -0.016747</pose>
+        <scale>2.42668 2.42668 2.42668</scale>
+        <link name='penguin_bomb_link'>
+          <pose>-152.487 -78.3771 0.448978 0.003511 6.1e-05 -0.016747</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0.002172 0.032533 -9.55784 -0.031053 0.032307 -0.004062</acceleration>
+          <wrench>0.002172 0.032533 -9.55784 0 -0 0</wrench>
+        </link>
+      </model>
+      <model name='qr_done'>
+        <pose>-105.638 -91.2062 0.324532 0 -0 1.57</pose>
+        <scale>0.447589 0.447589 0.447589</scale>
+        <link name='body'>
+          <pose>-105.638 -91.2062 0.324532 0 -0 1.57</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 0 0 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
+        </link>
+      </model>
+      <model name='qr_done_0'>
+        <pose>-121.545 -30.5321 0.511637 0 -0 -1.5788</pose>
+        <scale>0.482023 0.482023 0.482023</scale>
+        <link name='body'>
+          <pose>-121.545 -30.5321 0.511637 0 -0 -1.5788</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 0 0 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
+        </link>
+      </model>
+      <model name='qr_done_1'>
+        <pose>-123.766 27.4262 0.458472 0 -0 -1.75995</pose>
+        <scale>0.573346 0.573346 0.573346</scale>
+        <link name='body'>
+          <pose>-123.766 27.4262 0.458472 0 -0 -1.75995</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 0 0 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
+        </link>
+      </model>
+      <model name='qr_stand'>
+        <pose>-5.89986 1.15153 0.502287 0 0 -0.051192</pose>
+        <scale>0.326094 0.326094 0.326094</scale>
+        <link name='body'>
+          <pose>-5.89986 1.15153 0.502287 0 0 -0.051192</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 0 0 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
+        </link>
+      </model>
+      <model name='qr_stand2'>
+        <pose>-56.2267 -0.146042 0.503594 0 0 -0.02111</pose>
+        <scale>0.401332 0.401332 0.401332</scale>
+        <link name='body'>
+          <pose>-56.2267 -0.146042 0.503594 0 0 -0.02111</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 0 0 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
+        </link>
+      </model>
+      <model name='qr_stand3'>
+        <pose>-102.073 -40.2067 0.510958 0 -0 2.33516</pose>
+        <scale>0.585245 0.585245 0.585245</scale>
+        <link name='body'>
+          <pose>-102.073 -40.2067 0.510958 0 -0 2.33516</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 0 0 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
+        </link>
+      </model>
+      <model name='qr_stand4'>
+        <pose>-164.257 -84.1546 0.346103 0 0 -0.208292</pose>
+        <scale>0.55266 0.55266 0.55266</scale>
+        <link name='body'>
+          <pose>-164.257 -84.1546 0.346103 0 0 -0.208292</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 0 0 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
+        </link>
+      </model>
+      <model name='qr_stand5'>
+        <pose>-116.893 -17.7379 0.645881 0 0 -1.55899</pose>
+        <scale>0.424194 0.424194 0.424194</scale>
+        <link name='body'>
+          <pose>-116.893 -17.7379 0.645881 0 0 -1.55899</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 0 0 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
+        </link>
+      </model>
+      <model name='qr_stand6'>
+        <pose>-117.79 22.0401 0.582652 0 -0 -2.0546</pose>
+        <scale>0.467538 0.467538 0.467538</scale>
+        <link name='body'>
+          <pose>-117.79 22.0401 0.582652 0 -0 -2.0546</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 0 0 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
+        </link>
+      </model>
+      <model name='qr_stand7'>
+        <pose>-179.217 34.8332 0.530444 0 -0 0.091082</pose>
+        <scale>0.506999 0.506999 0.506999</scale>
+        <link name='body'>
+          <pose>-179.217 34.8332 0.530444 0 -0 0.091082</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 0 0 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
+        </link>
+      </model>
+      <model name='riddler'>
+        <pose>-129.32 -0.587538 0.613169 0 0 -0.242337</pose>
+        <scale>1 1 1</scale>
+        <link name='link'>
+          <pose>-129.32 -0.587538 0.613169 0 0 -0.242337</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 0 0 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
+        </link>
+      </model>
+      <model name='skybox'>
+        <pose>-95.1335 54.281 0 0 -0 0</pose>
+        <scale>1 1 1</scale>
+        <link name='body'>
+          <pose>-95.1335 54.281 0 0 -0 0</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 0 0 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
+        </link>
+      </model>
+      <light name='sun'>
+        <pose>0 0 10 0 -0 0</pose>
+      </light>
+      <light name='user_directional_light_0'>
+        <pose>-92.6196 -75.8824 10 0 -0 0</pose>
+      </light>
+      <light name='user_directional_light_1'>
+        <pose>-90 -70 10 0 -0 0</pose>
+      </light>
+      <light name='user_directional_light_10'>
+        <pose>-55.6749 -0.124755 1 0 -0 0</pose>
+      </light>
+      <light name='user_directional_light_11'>
+        <pose>-5.31806 1.18421 1 0 -0 0</pose>
+      </light>
+      <light name='user_directional_light_2'>
+        <pose>-102.588 -39.8109 1 0 -0 2.402</pose>
+      </light>
+      <light name='user_directional_light_3'>
+        <pose>-105.618 -90.525 1 0 -0 0</pose>
+      </light>
+      <light name='user_directional_light_4'>
+        <pose>-163.62 -84.2698 1 0 -0 0</pose>
+      </light>
+      <light name='user_directional_light_5'>
+        <pose>-121.392 -30.9946 1 0 -0 0</pose>
+      </light>
+      <light name='user_directional_light_6'>
+        <pose>-116.955 -18.5989 1 0 -0 0</pose>
+      </light>
+      <light name='user_directional_light_7'>
+        <pose>-117.953 21.7939 1 0 -0 0</pose>
+      </light>
+      <light name='user_directional_light_8'>
+        <pose>-123.824 26.8981 1 0 -0 0</pose>
+      </light>
+      <light name='user_directional_light_9'>
+        <pose>-178.605 35.0364 1 0 -0 0</pose>
+      </light>
+    </state>
+    <gui fullscreen='0'>
+      <camera name='user_camera'>
+        <pose>-112.363 -211.577 211.176 -0 0.869796 1.48579</pose>
+        <view_controller>orbit</view_controller>
+        <projection_type>perspective</projection_type>
+      </camera>
+    </gui>
+  </world>
+</sdf>

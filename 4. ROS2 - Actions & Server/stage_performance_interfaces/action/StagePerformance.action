@@ -1,0 +1,10 @@
+# Goal
+string[] performer_list
+
+---
+# Result
+string final_message
+
+---
+# Feedback
+string current_status

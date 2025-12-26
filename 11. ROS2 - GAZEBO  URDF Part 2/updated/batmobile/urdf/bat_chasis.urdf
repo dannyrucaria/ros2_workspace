@@ -1,0 +1,6 @@
+<?xml version="1.0"?>
+<robot name="bat_chasis" xmlns:xacro="http://ros.org/wiki/xacro">
+
+    <!-- Include all parts here -->
+
+</robot>

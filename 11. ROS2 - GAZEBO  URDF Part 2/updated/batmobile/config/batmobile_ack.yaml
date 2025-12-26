@@ -1,0 +1,37 @@
+controller_manager:
+  ros__parameters:
+    update_rate: 10  # Hz
+
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+
+
+    ackermann_steering_controller:
+      type: 'ackermann_steering_controller/AckermannSteeringController'
+
+ackermann_steering_controller:
+  ros__parameters:
+    wheelbase: 10
+    front_wheel_track: 2.56
+    rear_wheel_track: 3.2
+    front_wheels_radius: 1.0
+    rear_wheels_radius: 1.5
+    front_steering: true
+    reference_timeout: 2.0
+    rear_wheels_names: ['left_rear_wheel_joint', 'right_rear_wheel_joint']
+    front_wheels_names: ['left_front_wheel_joint', 'right_front_wheel_joint']
+    use_stamped_vel: true
+    open_loop: false
+    velocity_rolling_window_size: 10
+    base_frame_id: base_link
+    odom_frame_id: odom
+    enable_odom_tf: true
+    #twist_covariance_diagonal: [0.0, 7.0, 14.0, 21.0, 28.0, 35.0]
+    #pose_covariance_diagonal: [0.0, 7.0, 14.0, 21.0, 28.0, 35.0]
+    twist_covariance_diagonal: [0.04, 0.01, 0.0025, 0.000025, 0.0001, 0.000025]
+    pose_covariance_diagonal: [0.0025, 0.01, 0.0004, 0.0001, 0.0001, 0.0001]
+    position_feedback: false
+    max_speed: 300 #m/s
+    max_steering_vel: 10.0
+    steering_limit: 0.6
+    

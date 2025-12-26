@@ -1,0 +1,24 @@
+teleop_twist_joy_node:
+  ros__parameters:
+    enable_button: 6                # L1 depend on controller
+    enable_turbo_button: 7          # R1 depend on controller
+
+    # ----- SCALING -----
+    scale_linear: 1.0               # throttle scaling
+    scale_linear_turbo: 300.0
+
+    scale_steering: 0.6             # steering angle scaling
+    scale_steering_turbo: 300.2
+
+    # ----- JOYSTICK AXES -----
+    axis_linear:
+      throttle: 1                   # left stick vertical
+    axis_steering:
+      steering: 2                   # right stick horizontal
+
+    # ----- OUTPUT TOPIC -----
+    # cmd_vel_topic: "/ackermann_steering_controller/reference_unstamped"
+
+    # ----- GENERAL SETTINGS -----
+    deadzone: 0.05
+    autorepeat_rate: 20.0

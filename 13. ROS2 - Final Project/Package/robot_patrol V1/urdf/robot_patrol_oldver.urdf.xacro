@@ -1,0 +1,128 @@
+<?xml version="1.0"?>
+<robot name="robot_patrol" xmlns:xacro="http://ros.org/wiki/xacro">
+
+    <!-- Inertial -->
+
+
+    <!-- Base Link -->
+    <link name="base_link">
+        <visual>
+            <geometry>
+                <mesh filename="package://robot_patrol/meshes/patrol_body.dae"/>
+            </geometry>
+            <origin xyz="0 0 0"/>
+        </visual>
+        <collision>
+            <geometry>
+                <box size="0.6 1.0 0.25"/>
+            </geometry>
+            <origin xyz="0 0 0"/>
+        </collision>
+        <!-- xacro:inertial-->
+    </link>
+
+
+    <!-- Wheel Joint -->
+    <xacro:macro name="wheel" params="side reflect">
+        
+        <link name="${side}_front_wheel">
+            <visual>
+                <geometry>
+                    <mesh filename="package://robot_patrol/meshes/patrol_tyre.dae"/>
+                </geometry>
+                <origin xyz="0 0 0"/>
+            </visual>
+            <collision>
+                <geometry>
+                    <cylinder radius="0.14" length="0.08"/>
+                </geometry>
+                <origin xyz="0 0 0" rpy="0 1.577 0"/>
+            </collision>
+            <!-- xacro:inertial -->
+        </link>
+
+        <joint name="${side}_front_wheel_to_base_link" type="continuous">
+            <parent link="base_link"/>
+            <child link="${side}_front_wheel"/>
+            <origin xyz="${reflect*0.25} 0.35 -0.325" rpy="0 0 0"/>
+        </joint>
+
+        <link name="${side}_rear_wheel">
+            <visual>
+                <geometry>
+                    <mesh filename="package://robot_patrol/meshes/patrol_tyre.dae"/>
+                </geometry>
+                <origin xyz="0 0 0"/>
+            </visual>
+            <collision>
+                <geometry>
+                    <cylinder radius="0.14" length="0.08"/>
+                </geometry>
+                <origin xyz="0 0 0" rpy="0 1.577 0"/>
+            </collision>
+            <!-- xacro:inertial wheel-->
+        </link>
+
+        <joint name="${side}_rear_wheel_to_base_link" type="continuous">
+            <parent link="base_link"/>
+            <child link="${side}_rear_wheel"/>
+            <origin xyz="${reflect*0.25} -0.35 -0.325" rpy="0 0 0"/>
+        </joint>
+
+    </xacro:macro>
+    <xacro:wheel side="right" reflect="1"/>
+    <xacro:wheel side="left" reflect="-1"/>
+
+
+    <!-- Neck -->
+    <link name="neck_link">
+        <visual>
+            <geometry>
+                <cylinder radius="0.06" length="0.25"/>
+            </geometry>
+            <origin xyz="0 0 0.125"/>
+        </visual>
+        <collision>
+            <geometry>
+                <cylinder radius="0.06" length="0.25"/>
+            </geometry>
+            <origin xyz="0 0 0.125"/>
+        </collision>
+        <!-- xacro:inertial neck -->
+    </link>
+
+    <joint name="neck_link_to_base_link" type="prismatic">
+        <axis xyz="0 0 1"/>
+        <limit effort="1000" lower="-0.212" upper="0" velocity="30"/>
+        <parent link="base_link"/>
+        <child link="neck_link"/>
+        <origin xyz="0 0.35 0.175"/>
+    </joint>
+
+
+    <!-- Head -->
+    <link name="head_link">
+        <visual>
+            <geometry>
+                <box size="0.4 0.5 0.12"/>
+            </geometry>
+            <origin xyz="0 -0.1 0.06"/>
+        </visual>
+        <collision>
+            <geometry>
+                <box size="0.4 0.5 0.12"/>
+            </geometry>
+            <origin xyz="0 0.-1 0.06"/>
+        </collision>
+        <!-- xacro:inertial head -->
+    </link>
+
+    <joint name="head_link_to_neck_link" type="revolute">
+        <axis xyz="0 0 1"/>
+        <limit effort="1000" lower="-2.356" upper="2.356" velocity="30"/>
+        <parent link="neck_link"/>
+        <child link="head_link"/>
+        <origin xyz="0 0 0.25"/>
+    </joint>
+
+</robot>

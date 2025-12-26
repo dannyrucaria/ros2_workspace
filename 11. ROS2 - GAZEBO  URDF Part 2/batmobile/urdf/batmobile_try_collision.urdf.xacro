@@ -1,0 +1,177 @@
+<?xml version="1.0"?>
+<robot name="materials" xmlns:xacro="http://ros.org/wiki/xacro">
+
+  <xacro:property name="to_scale" value="1 1 1" />
+
+
+  <xacro:macro name="default_inertial" params="mass">
+    <inertial>
+      <mass value="${mass}" />
+      <inertia ixx="1e-3" ixy="0.0" ixz="0.0" iyy="1e-3" iyz="0.0" izz="1e-3" />
+    </inertial>
+  </xacro:macro>
+  
+  <link name="base_link">
+    <visual>
+      <geometry>
+        <mesh filename="package://batmobile/meshes/batmobile_frame.dae" scale="${to_scale}"/>
+      </geometry>
+      <origin xyz="0 0 5.0"/>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://batmobile/meshes/batmobile_frame.dae"  scale="${to_scale}"/>
+      </geometry>
+      <origin xyz="0 0 5.0"/>
+    </collision>
+    <xacro:default_inertial mass="10"/>
+  </link>
+
+
+
+<!-- xacro wheel -->
+
+  <!-- <xacro:macro name="wheel" params="prefix reflect_rot reflect_x reflect_y">
+
+
+  <link name="${prefix}_front_wheel">
+    <visual>
+      <geometry>
+        <mesh filename="package://batmobile/meshes/batcar_l_front_wheel.dae" scale="${to_scale}"/>
+      </geometry>
+      <origin xyz= "${reflect_x*(5.075)} ${reflect_y*1.355} 0.56" rpy="0 0 ${reflect_rot*3.14159}"/>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://batmobile/meshes/batcar_l_front_wheel.dae"/>
+      </geometry>
+      <origin xyz="${reflect_x*(5.075)} ${reflect_y*1.355} 0.56" rpy="0 0 ${reflect_rot*3.14159}"/>
+    </collision>
+    <xacro:default_inertial mass="10"/>
+  </link>
+
+  <joint name="${prefix}_front_wheel_joint" type="continuous">
+    <parent link="base_link"/>
+    <child link="${prefix}_front_wheel"/>
+    <origin xyz="4.98 ${reflect_y*1.35} 0.40"/>
+    <axis xyz="0 1 0"/>
+  </joint>
+
+
+  <link name="${prefix}_rear_wheel">
+    <visual>
+      <geometry>
+        <mesh filename="package://batmobile/meshes/batcar_l_rear_wheel.dae" scale="${to_scale}"/>
+      </geometry>
+      <origin xyz= "${reflect_x*(-7.6)} ${reflect_y*1.55} -0.065" rpy="0 0 ${reflect_rot*3.14159}"/>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://batmobile/meshes/batcar_l_rear_wheel.dae"/>
+      </geometry>
+      <origin xyz="${reflect_x*(-7.6)} ${reflect_y*1.55} -0.065" rpy="0 0 ${reflect_rot*3.14159}"/>
+    </collision>
+    <xacro:default_inertial mass="20"/>
+  </link>
+
+  <joint name="${prefix}_rear_wheel_joint" type="continuous">
+    <parent link="base_link"/>
+    <child link="${prefix}_rear_wheel"/>
+    <origin xyz="-7.65 ${reflect_y*1.50} 1.05"/>
+    <axis xyz="0 1 0"/>
+  </joint>
+  </xacro:macro>
+  <xacro:wheel prefix="left" reflect_rot="1" reflect_x="1" reflect_y="1"/>
+  <xacro:wheel prefix="right" reflect_rot="0" reflect_x="-1" reflect_y="-1"/> -->
+
+
+<!-- xacro door -->
+
+  <!-- <xacro:macro name="door" params="prefix reflect x z">
+    
+    <xacro:if value="${prefix == 'left'}">
+      <xacro:property name="door_mesh"   value="package://batmobile/meshes/batcar_l_door.dae"/>
+      <xacro:property name="lower_limit"   value="0"/>
+      <xacro:property name="upper_limit"   value="2.268"/>
+    </xacro:if>
+
+    <xacro:if value="${prefix == 'right'}">
+      <xacro:property name="door_mesh"   value="package://batmobile/meshes/batcar_r_door.dae"/>
+      <xacro:property name="lower_limit"   value="-2.268"/>
+      <xacro:property name="upper_limit"   value="0"/>
+    </xacro:if>
+
+  <link name="${prefix}_door">
+    <visual>
+      <geometry>
+        <mesh filename="${door_mesh}" scale="${to_scale}"/>
+      </geometry>
+      <origin xyz= "${x} ${reflect*(-2.35)} ${z}" rpy="0 ${reflect*-0.1746} ${reflect*-0.0175}"/>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="${door_mesh}"/>
+      </geometry>
+      <origin xyz="${x} ${reflect*(-2.35)} ${z}" rpy="0 ${reflect*-0.1746} ${reflect*-0.0175}"/>
+    </collision>
+    <xacro:default_inertial mass="2"/>
+  </link>
+
+  <joint name="${prefix}_door_joint" type="revolute">
+    <parent link="base_link"/>
+    <child link="${prefix}_door"/>
+    <origin xyz="-1.5 ${reflect*2.3} 2.6" rpy="0 ${reflect*0.1746} 0"/>
+    <axis xyz="1 0 0"/>
+    <limit lower="${lower_limit}" upper="${upper_limit}" effort="100" velocity="1.0"/>
+  </joint>
+  </xacro:macro>
+  <xacro:door prefix="left" reflect="1" x="1.72" z="-1.35"/>
+  <xacro:door prefix="right" reflect="-1" x="1.2" z="-1.8"/> -->
+  
+  
+  <!-- ROS2 CONTROL -->
+
+  <!-- <ros2_control name="GazeboSystem" type="system">
+    <hardware>
+      <plugin>gazebo_ros2_control/GazeboSystem</plugin>
+    </hardware>
+    <joint name="left_door_joint">
+      <command_interface name="position" />
+      <command_interface name="velocity" />
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+    <joint name="right_door_joint">
+      <command_interface name="position" />
+      <command_interface name="velocity" />
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+    <joint name="left_front_wheel_joint">
+      <command_interface name="velocity" />
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+    <joint name="left_rear_wheel_joint">
+      <command_interface name="velocity" />
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+    <joint name="right_front_wheel_joint">
+      <command_interface name="velocity" />
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+    <joint name="right_rear_wheel_joint">
+      <command_interface name="velocity" />
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+  </ros2_control>
+
+  <gazebo>
+    <plugin filename="libgazebo_ros2_control.so" name="gazebo_ros2_control">
+      <parameters>$(find batmobile)/config/batmobile_diff.yaml</parameters>
+    </plugin>
+  </gazebo> -->
+</robot>

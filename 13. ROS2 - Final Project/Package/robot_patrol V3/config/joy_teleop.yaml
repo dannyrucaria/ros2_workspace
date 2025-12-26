@@ -1,0 +1,18 @@
+teleop_twist_joy_node:
+  ros__parameters:
+    enable_button: 5
+    enable_turbo_button: 4
+
+    scale_linear: 0.05
+    scale_angular: 0.01
+    scale_linear_turbo: 0.1
+    scale_angular_turbo: 0.05
+
+    axis_linear:
+      x: 1 #vertical left gimbal (up)
+      y: 0 #vertical left  gimbal (down)
+    axis_angular:
+      yaw: 3 #vertical right gimbal
+
+    deadzone: 0.05
+    autorepeat_rate: 20.0

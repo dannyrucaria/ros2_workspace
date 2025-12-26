@@ -1,0 +1,93 @@
+<?xml version="1.0"?>
+<robot name="materials">
+
+  <material name="blue">
+    <color rgba="0 0 1 1"/>
+  </material>
+
+  <material name="white">
+    <color rgba="1 1 1 1"/>
+  </material>
+
+  <material name="green">
+    <color rgba="0 1 1 1"/>
+  </material>
+
+  <material name="purple">
+    <color rgba="1 0 1 1"/>
+  </material>
+
+  <material name="grey">
+    <color rgba="0.5 0.5 0.5 1"/>
+  </material>
+
+  <material name="dark_grey">
+    <color rgba="0.2 0.2 0.2 1"/>
+  </material>
+
+  <material name="maroon">
+    <color rgba="0.4 0.0 0.0 1"/>
+  </material>
+
+  <material name="very_dark_grey">
+    <color rgba="0.1 0.1 0.1 1"/>
+  </material>
+
+  <material name="gold">
+    <color rgba="0.80 0.65 0.13 1"/>
+  </material>
+
+  <!--  LINKSSSSSSSSSSS -->
+
+  <link name="suit_torso">
+    <visual>
+      <geometry>
+        <box size="0.15 0.38 0.6"/>
+      </geometry>
+      <origin rpy="0 0 0" xyz="0 0 0"/>
+      <material name="grey"/>
+    </visual>
+  </link>
+
+  <link name="suit_helmet">
+    <visual>
+      <geometry>
+        <sphere radius="0.16"/>
+      </geometry>
+      <origin rpy="0 0 0" xyz="0 0 0"/>
+      <material name="grey"/>
+    </visual>
+  </link>
+
+  <link name="neck">
+    <visual>
+      <geometry>
+        <cylinder length="0.05" radius="0.05"/>
+      </geometry>
+      <origin rpy="0 0 0" xyz="0 0 0"/>
+      <material name="grey"/>
+    </visual>
+  </link>
+
+
+  <!--  JOINTSSSSSSSSSSS -->
+
+  <joint name="head_tilt" type="revolute">
+    <axis rpy="0 0 0" xyz="0 1 0"/>
+    <parent link="neck"/>
+    <child link="suit_helmet"/>
+    <limit effort="1000.0" lower="-0.6" upper="0.6" velocity="0.51"/>
+    <origin rpy="0 0 0" xyz="0 0 0.185"/>
+  </joint>
+
+  <joint name="head_yaw" type="revolute">
+    <axis rpy="0 0 0" xyz="0 0 1"/>
+    <parent link="suit_torso"/>
+    <child link="neck"/>
+    <limit effort="1000.0" lower="-0.6" upper="0.6" velocity="0.51"/>
+    <origin rpy="0 0 0" xyz="0 0 0.325"/>
+  </joint>
+
+  
+
+</robot>

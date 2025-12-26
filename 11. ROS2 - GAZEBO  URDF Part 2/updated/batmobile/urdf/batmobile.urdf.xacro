@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<robot name="batmobile" xmlns:xacro="http://ros.org/wiki/xacro">
+
+    <!-- base_link -->
+    <link name="base_link">
+        <visual>
+            <geometry>
+                <sphere radius="0.2"/>
+            </geometry>
+        </visual>
+    </link>
+
+    <!-- Include all parts here -->
+    <xacro:include filename="$(find_batmobile)/urdf/bat_backtyres.urdf"/> 
+
+</robot>

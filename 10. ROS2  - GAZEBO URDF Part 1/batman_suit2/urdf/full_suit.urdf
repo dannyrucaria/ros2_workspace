@@ -1,0 +1,213 @@
+<?xml version="1.0"?>
+<robot name="full_suit">
+
+
+    <!-- BODY -->
+    <link name="suit_torso">
+    <visual>
+      <geometry>
+        <mesh filename="package://batman_suit2/meshes/body.dae" scale="1 1 1"/>
+      </geometry>
+      <origin rpy="0 0 3.142" xyz="0 0 0"/>
+    </visual>
+  </link>
+
+    <!-- HEAD -->
+     <link name="suit_helmet">
+    <visual>
+      <geometry>
+    
+        <mesh filename="package://batman_suit2/meshes/head.dae"/>
+      </geometry>
+      <origin rpy="0 0 3.142" xyz="0 0 0"/>
+    </visual>
+  </link>
+
+  <joint name="head_tilt" type="revolute">
+    <axis rpy="0 0 0" xyz="0 1 0"/>
+    <parent link="neck_link"/>
+    <child link="suit_helmet"/>
+    <limit effort="1000.0" lower="-0.6" upper="0.6" velocity="0.51"/>
+    <origin rpy="0 0 0" xyz="0 0 0.15"/>
+  </joint>  
+
+    <!-- HAND -->
+    <link name="neck_link">
+        <visual>
+            <geometry>
+                
+                <mesh filename="package://batman_suit2/meshes/neck.dae" />
+            </geometry>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+        </visual>
+    </link>
+
+    <joint name="head_yaw" type="revolute">
+        <axis rpy="0 0 0" xyz="0 0 1"/>
+        <parent link="suit_torso"/>
+        <child link="neck_link"/>
+        <limit effort="1000.0" lower="-0.6" upper="0.6" velocity="0.51"/>
+        <origin rpy="0 0 0" xyz="0 0 0.3"/>
+  </joint>
+
+    <link name="left_shoulder">
+        <visual>
+            <geometry>
+                
+                <mesh filename="package://batman_suit2/meshes/upper_l_arm.dae" />
+            </geometry>
+            <origin xyz="0 0 -0" rpy="0 0 0"/>
+        </visual>
+    </link>
+
+    <joint name="neck_to_left_shoulder" type="revolute">
+        <axis xyz="0 1 0"/>
+        <limit effort="1000.0" lower="-0.872" upper="2.578" velocity="0.5"/>
+        <parent link="neck_link"/>
+        <child link="left_shoulder"/>
+        <origin xyz="0 0.27 -0.16"/>
+    </joint>
+
+
+    <link name="right_shoulder">
+        <visual>
+            <geometry>
+            
+                <mesh filename="package://batman_suit2/meshes/upper_r_arm.dae"/>
+            </geometry>
+            <origin xyz="0 0 -0" rpy="0 0 0"/>
+        </visual>
+    </link>
+
+    <joint name="neck_to_right_shoulder" type="revolute">
+        <axis xyz="0 1 0"/>
+        <limit effort="1000.0" lower="-0.872" upper="2.578" velocity="0.5"/>
+        <parent link="neck_link"/>
+        <child link="right_shoulder"/>
+        <origin xyz="0 -0.27 -0.16"/>
+    </joint>
+
+
+    <link name="left_elbow">
+        <visual>
+            <geometry>
+                
+                <mesh filename="package://batman_suit2/meshes/lower_l_arm.dae" />
+            </geometry>
+            <origin xyz="0 0 -0" rpy="0 0 0"/>
+        </visual>
+    </link>
+
+    <joint name="left_shoulder_to_left_elbow" type="revolute">
+        <axis xyz="0 1 0"/>
+        <limit effort="1000.0" lower="0.0" upper="2.11" velocity="0.5"/> 
+        <parent link="left_shoulder"/>
+        <child link="left_elbow"/>
+        <origin xyz="0 0 -0.33"/>
+    </joint>
+
+
+    <link name="right_elbow">
+        <visual>
+            <geometry>
+                
+                <mesh filename="package://batman_suit2/meshes/lower_r_arm.dae" />
+            </geometry>
+            <origin xyz="0 0 -0" rpy="0 0 0"/>
+        </visual>
+    </link>
+
+    <joint name="right_shoulder_to_right_elbow" type="revolute">
+        <axis xyz="0 1 0"/>
+        <limit effort="1000.0" lower="0.0" upper="2.11" velocity="0.5"/> 
+        <parent link="right_shoulder"/>
+        <child link="right_elbow"/>
+        <origin xyz="0 0 -0.33"/>
+    </joint>
+
+
+    <link name="left_hand">
+        <visual>
+            <geometry>
+                <sphere radius="0.045"/>
+            </geometry>
+            <origin xyz="0 0 0"/>
+        </visual>
+    </link>
+
+    <joint name="left_elbow_to_left_hand" type="revolute">
+        <axis xyz="0 1 0"/>
+        <limit effort="1000.0" lower="-0.78" upper="0.78" velocity="0.5"/> 
+        <parent link="left_elbow"/>
+        <child link="left_hand"/>
+        <origin xyz="0 0 -0.355"/>
+    </joint>
+
+
+    <link name="right_hand">
+        <visual>
+            <geometry>
+                <sphere radius="0.045"/>
+            </geometry>
+            <origin xyz="0 0 0"/>
+        </visual>
+    </link>
+
+    <joint name="right_elbow_to_right_hand" type="revolute">
+        <axis xyz="0 1 0"/>
+        <limit effort="1000.0" lower="-0.78" upper="0.78" velocity="0.5"/> 
+        <parent link="right_elbow"/>
+        <child link="right_hand"/>
+        <origin xyz="0 0 -0.355"/>
+    </joint>
+
+
+    <link name="left_finger">
+        <visual>
+            <geometry>
+                <box size="0.02 0.02 0.09"/>
+            </geometry>
+            <origin xyz="0 0 0"/>
+        </visual>
+    </link>
+
+    <joint name="left_hand_to_left_finger" type="fixed">
+        <parent link="left_hand"/>
+        <child link="left_finger"/>
+        <origin xyz="0 0 -0.045"/>
+    </joint>
+
+
+    <link name="right_finger">
+        <visual>
+            <geometry>
+                <box size="0.02 0.02 0.09"/>
+            </geometry>
+            <origin xyz="0 0 0"/>
+        </visual>
+    </link>
+
+    <joint name="right_hand_to_right_finger" type="fixed">
+        <parent link="right_hand"/>
+        <child link="right_finger"/>
+        <origin xyz="0 0 -0.045"/>
+    </joint>
+
+
+    <!-- BELT -->
+     <link name="belt_link">
+        <visual>
+            <geometry>
+                <mesh filename="package://batman_suit2/meshes/lower_body.dae"/>   
+            </geometry>
+            <origin xyz="0 0 0"/>
+        </visual>
+     </link>
+
+     <joint name="suit_torso_to_belt_link" type="fixed">
+        <parent link="suit_torso"/>
+        <child link="belt_link"/>
+        <origin xyz="0 0 -0.4"/>
+     </joint>
+
+</robot>

@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<robot name="cannon" xmlns:xacro="http://ros.org/wiki/xacro">
+
+<!-- =============cannon============= -->
+
+    <link name="cannon">
+    <visual>
+      <geometry>
+        <mesh filename="package://batmobile/meshes/BATMOBILEGADGET.dae" scale= "0.25 0.25 0.25"/>
+      </geometry>
+      <origin xyz="2 -1 0.5" rpy="1.5 0 0"/>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://batmobile/meshes/BATMOBILEGADGET.dae" scale= "0.25 0.25 0.25"/>
+      </geometry>
+      <origin xyz="2 -1 0.5" rpy="1.5 0 0"/>
+    </collision>
+    <xacro:default_inertial mass="20"/>
+  </link>
+  
+    <joint name="cannon_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="cannon"/>
+    <origin xyz="-5 1 1.15" rpy="0 0 0"/>
+    <axis xyz="1 0 0"/>
+  
+  </joint>
+  
+  </robot>

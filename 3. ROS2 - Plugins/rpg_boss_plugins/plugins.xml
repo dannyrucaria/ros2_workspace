@@ -1,0 +1,32 @@
+<library path="player_plugins">
+
+  <class type="rpg_boss_plugins::Warrior"
+         base_class_type="rpg_boss_base::PlayerBase"
+         name="Warrior">
+    <description>A Warrior player with strong melee attacks and riposte ability.</description>
+  </class>
+
+  <class type="rpg_boss_plugins::Mage"
+         base_class_type="rpg_boss_base::PlayerBase"
+         name="Mage">
+    <description>A Mage player with healing and elemental magic abilities.</description>
+  </class>
+
+</library>
+
+<library path="boss_plugins">
+
+  <class type="rpg_boss_plugins::RagnarokBoss"
+         base_class_type="rpg_boss_base::BossBase"
+         name="Ragnarok_Boss">
+    <description>A mighty Ragnarok boss with randomized attacks.</description>
+  </class>
+
+  <class type="rpg_boss_plugins::LeviathanBoss"
+         base_class_type="rpg_boss_base::BossBase"
+         name="Leviathan_Boss">
+    <description>A sea Leviathan boss with water-based attacks.</description>
+  </class>
+
+</library>
+

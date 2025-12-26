@@ -1,0 +1,82 @@
+<?xml version="1.0"?>
+<robot name="mo_bot">
+
+  <!-- Base link -->
+  <link name="base">
+    <visual>
+      <geometry>
+        <mesh filename="package://mo_tf2bot_py/meshes/MoRobot.dae" scale="0.15 0.15 0.15"/>
+      </geometry>
+      <origin xyz="0 0 -0.2" rpy="0 0 3.14159"/>
+    </visual>
+  </link>
+
+  <!-- Body -->
+  <link name="body"/>
+  <joint name="base_to_body" type="fixed">
+    <parent link="base"/>
+    <child link="body"/>
+    <origin xyz="0 0 0" rpy="0 0 3.14159"/>
+  </joint>
+
+  <!-- Right arm -->
+  <link name="r_arm"/>
+  <joint name="body_to_r_arm" type="fixed">
+    <parent link="body"/>
+    <child link="r_arm"/>
+    <origin xyz="0.2 -0.1 0" rpy="0 0 -0.2"/>
+  </joint>
+
+  <!-- Left arm -->
+  <link name="l_arm"/>
+  <joint name="body_to_l_arm" type="fixed">
+    <parent link="body"/>
+    <child link="l_arm"/>
+    <origin xyz="-0.2 -0.1 0" rpy="0 0 0.2"/>
+  </joint>
+
+  <!-- Cleaner mount -->
+  <link name="cleaner_mount"/>
+  <joint name="body_to_cleaner_mount" type="fixed">
+    <parent link="body"/>
+    <child link="cleaner_mount"/>
+    <origin xyz="0 0.3 0" rpy="0 0 0"/>
+  </joint>
+
+  <!-- Cleaner spinning -->
+  <link name="cleaner"/>
+  <joint name="cleaner_mount_to_cleaner" type="continuous">
+    <parent link="cleaner_mount"/>
+    <child link="cleaner"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <axis xyz="1 0 0"/> <!-- spin along X axis -->
+  </joint>
+
+  <!-- E_leg -->
+  <link name="e_leg"/>
+  <joint name="body_to_e_leg" type="fixed">
+    <parent link="body"/>
+    <child link="e_leg"/>
+    <origin xyz="0 0 -0.2" rpy="0 0 0"/>
+  </joint>
+
+  <!-- Head -->
+  <link name="head"/>
+  <joint name="body_to_head" type="continuous">
+    <parent link="body"/>
+    <child link="head"/>
+    <origin xyz="0 0 0.3" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/> <!-- yaw movement (side to side) -->
+  </joint>
+
+  <!-- Alarm -->
+  <link name="alarm"/>
+  <joint name="head_to_alarm" type="continuous">
+    <parent link="head"/>
+    <child link="alarm"/>
+    <origin xyz="0 0 0.1" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/> <!-- spinning alarm -->
+  </joint>
+
+</robot>
+
